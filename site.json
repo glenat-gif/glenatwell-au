@@ -1,7 +1,7 @@
 {
   "site_title": "Glen Atwell",
   "tagline": "Councillor Reports",
-  "page_title": "Cr Glen Atwell | Knox Councillor for Rowville and Scoresby",
+  "page_title": "Cr Glen Atwell | Deputy Mayor of Knox, Councillor for Rowville and Scoresby",
   "councillor": "Cr Glen Atwell",
   "ward": "Tirhatuan Ward",
   "suburbs": "Rowville and Scoresby",
@@ -12,11 +12,11 @@
   "hero_lead": "Reporting back to",
   "intro": "Every month in the Council chamber I report on what I have been doing across Tirhatuan Ward. Each report is here as video, a short summary and a full transcript.",
   "about": [
-    "I live in Rowville and represent Tirhatuan Ward, which takes in Rowville and Scoresby, on Knox City Council. I served as Deputy Mayor from November 2024 to November 2025.",
+    "I live in Rowville and represent Tirhatuan Ward, which takes in Rowville and Scoresby, on Knox City Council. I served as Deputy Mayor from November 2024 to November 2025, and was elected Deputy Mayor again in November 2026.",
     "I am an independent. I am not a member of a political party, I do not accept campaign donations and I do not do preference deals. My focus is the local issues and services that matter to residents.",
     "I want people to be proud of where they live. That means better access to essential services, renewing ageing infrastructure, and parks and playgrounds that stand up against any in neighbouring municipalities.",
     "I am married with two young, sports-loving boys. In memory of our daughter Ivy, I am a passionate advocate for disability access, genuine inclusion, and practical support for people with disabilities and their carers.",
-    "I sit on the Knox Disability Advisory Committee, the Knox Community Awards Committee and the CEO Employment and Remuneration Committee, and I am Deputy Chair of Your Library.",
+    "I sit on the Knox Disability Advisory Committee and the CEO Employment and Remuneration Committee. I was Deputy Chair of Your Library until December 2026.",
     "I grew up in Doveton and Dandenong, went to public schools, and studied journalism and corporate affairs. I started out at 18 as a sports journalist on a community newspaper, and have since worked in media and communications for Victoria Police, governments and oppositions at state and federal level, and universities. I served as an independent councillor at the City of Stonnington from 2016 to 2020."
   ],
   "term_start": "2024-11-11",
@@ -34,6 +34,18 @@
     "arwell"
   ],
   "media": [
+    {
+      "outlet": "Knox City Council news",
+      "date": "2026-11-20",
+      "title": "New Knox Mayor elected",
+      "url": "https://www.knox.vic.gov.au/whats-happening/news/new-knox-mayor-elected"
+    },
+    {
+      "outlet": "Ranges Trader Star Mail",
+      "date": "2026-11-20",
+      "title": "New Knox Mayor elected",
+      "url": "https://rangestrader.mailcommunity.com.au/news/2026-11-20/new-knox-mayor-elected/"
+    },
     {
       "outlet": "Ranges Trader Star Mail",
       "date": "2026-06-30",
@@ -130,7 +142,7 @@
   "facebook_note": "Updates from around Rowville and Scoresby between Council meetings.",
   "hero_style": "latest",
   "mark_photo": "hero-campaign.jpg",
-  "mark_line": "Knox City Councillor · Tirhatuan Ward",
+  "mark_line": "Deputy Mayor of Knox · Tirhatuan Ward",
   "ward_title": "Tirhatuan Ward",
   "ward_about": [
     "Tirhatuan Ward takes in Rowville and Scoresby, from Dandenong Creek in the west to Stud Road and beyond in the east. It is one of nine wards in the City of Knox, and the one I was elected to represent in November 2024. The name comes from Tirhatuan, the first homestead built in what is now Knox, and is believed to be the local Aboriginal word for the sugar glider. More on that below the map."
@@ -142,5 +154,6 @@
     "The homestead was gone by the 1860s, but the site was excavated in the late 1970s and some of what was found is on display at Jells Park. A plaque on a boulder north of the bridge on Wellington Road marks Clow's arrival in August 1838. Tirhatuan Drive runs from Wellington Road to Rowville Secondary College, and the sugar glider is on the school's logo.",
     "The ward took the name in 1996, when Council named the nine new wards for people and places in the district's history."
   ],
-  "youtube_channel": "https://www.youtube.com/@GlenAtwell-Knox"
+  "youtube_channel": "https://www.youtube.com/@GlenAtwell-Knox",
+  "job_title": "Deputy Mayor of Knox and Councillor for Tirhatuan Ward"
 }

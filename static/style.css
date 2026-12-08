@@ -63,6 +63,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .wordmark.has-mark img { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; object-position: 50% 20%; flex: none; }
 .wordmark.has-mark span { display: grid; gap: 0.2rem; font-size: 1.125rem; line-height: 1.1; }
 .wordmark small { font: 600 0.6875rem/1.3 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--band-muted); }
+@media (max-width: 27rem) { .wordmark small { letter-spacing: 0.07em; } }
 footer .wordmark img { display: none; }
 footer .wordmark small { display: none; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9375rem; font-weight: 500; }
