@@ -90,7 +90,7 @@ def motion_html(text):
 def person_ld():
     """The councillor, for search engines."""
     base = SITE.get("base_url", "").rstrip("/")
-    d = {"@type": "Person", "name": SITE["councillor"].replace("Cr ", ""), "jobTitle": f"Councillor, {SITE['ward']}",
+    d = {"@type": "Person", "name": SITE["councillor"].replace("Cr ", ""), "jobTitle": SITE.get("job_title") or f"Councillor, {SITE['ward']}",
          "worksFor": {"@type": "GovernmentOrganization", "name": SITE["council"]}, "url": base + "/"}
     links = [SITE.get(k) for k in ("facebook", "youtube_channel") if SITE.get(k)]
     if links:
