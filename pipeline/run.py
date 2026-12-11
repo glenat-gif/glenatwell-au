@@ -67,10 +67,12 @@ def youtube_text(report):
     ward = f"{SITE['ward']} ({SITE['suburbs']})"
     # The topic leads, because YouTube cuts a title at about 55 characters in a list. 100 is its hard limit.
     tail = f" | {SITE['councillor']}, {SITE['suburbs']}, {short_date(report['date'])}"
-    lead = report.get("video_title") or report["headline"]
+    # A fresh draft has no headline yet: fall back to a plain title so the file is never blank at the top.
+    lead = report.get("video_title") or report.get("headline") or f"{report.get('role') or 'Councillor'}'s report"
     title = lead[:100 - len(tail)].rstrip(" ,") + tail
+    summary = report.get("summary", "").strip() or "(Draft: replace this line and the start of the title once the summary is written.)"
     lines = [title,
-             "", report.get("summary", "").strip(), "",
+             "", summary, "",
              (f"{report['label']}. " if report.get("label") else "")
              + f"From the {SITE['council']} meeting of {long_date(report['date'])}.",
              f"{SITE['councillor']}, {ward}.",
