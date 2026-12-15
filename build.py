@@ -620,11 +620,26 @@ def index_page(items, preview, fragment=False, issues=()):
     pieces = [r for r in items if r["kind"] != "report"]
     feature = ""
     if pieces:
+        def thumb(r):
+            if r["image"]:
+                focus = f' style="object-position:{e(r["image_focus"])}"' if r["image_focus"] else ""
+                return f'<img src="photos/{e(r["image"])}" alt="" loading="lazy"{focus}>'
+            if r["youtube"]:
+                return f'<img src="https://i.ytimg.com/vi/{e(r["youtube"])}/hqdefault.jpg" alt="" loading="lazy">'
+            return ""
+
+        def first_sentence(text):
+            m = re.match(r"(.+?[.!?])(\s|$)", text.strip().replace("\n", " "))
+            return m.group(1) if m else text.strip()
+
         rows = "".join(
-            f'<li><a href="reports/{r["slug"]}.html"><span class="mono">{e(r["label"] or r["kind"].title())} · {short_date(r["date"])}</span>'
-            f'<b>{e(r["headline"])}</b>'
-            + (f'<span class="outcome">{e(r["outcome"])}</span>' if r["outcome"] else "") + "</a></li>" for r in pieces)
-        feature = (f'<section class="motions" id="motions"><div class="section-head"><h2>Motions</h2></div>'
+            f'<li><a href="reports/{r["slug"]}.html"><span class="motion-thumb">{thumb(r)}<i class="play"></i></span>'
+            f'<span class="motion-text"><span class="mono">{e(r["label"] or r["kind"].title())} · {short_date(r["date"])}</span>'
+            f'<b>{e(r["headline"])}</b><span class="motion-sum">{e(first_sentence(r["summary"]))}</span>'
+            + (f'<span class="outcome">{e(r["outcome"])} · {timecode(seconds_of(r))}</span>' if r["outcome"] else "")
+            + "</span></a></li>" for r in pieces)
+        feature = (f'<section class="motions" id="motions"><div class="section-head"><h2>Motions</h2>'
+                   f'<p class="section-note">Notices of motion I have moved in the chamber.</p></div>'
                    f'<ul class="motion-list">{rows}</ul></section>')
     issue_row = ""
     if issues:
