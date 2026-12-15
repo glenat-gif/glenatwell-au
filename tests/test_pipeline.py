@@ -130,8 +130,8 @@ class SearchEngines(unittest.TestCase):
             subprocess.run([sys.executable, str(ROOT / "build.py"), "--out", out], check=True, cwd=ROOT, capture_output=True)
             dist = ROOT / out
             sitemap = (dist / "sitemap.xml").read_text(encoding="utf-8")
-            self.assertIn("https://glenatwell.au/ward.html", sitemap)
-            self.assertEqual(sitemap.count("<url>"), len(list((dist / "reports").glob("*.html"))) + len(list((dist / "issues").glob("*.html"))) + 3)
+            self.assertNotIn("ward.html", sitemap)
+            self.assertEqual(sitemap.count("<url>"), len(list((dist / "reports").glob("*.html"))) + len(list((dist / "issues").glob("*.html"))) + 2)
             robots = (dist / "robots.txt").read_text(encoding="utf-8")
             self.assertIn("Sitemap: https://glenatwell.au/sitemap.xml", robots)
             self.assertIn("User-agent: ClaudeBot\nAllow: /", robots)
