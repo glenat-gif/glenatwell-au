@@ -354,3 +354,20 @@ footer .wordmark { color: var(--band-ink); margin-bottom: 0.5rem; }
 .review ul { margin: 0.7rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.9375rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* Home page: recent reports, issue chips, motions */
+.section-note { color: var(--muted); font-size: 0.9375rem; }
+.recent .button { font-size: 0.9375rem; padding: 0.6rem 1.1rem; }
+.search.wide { max-width: 34rem; flex: none; }
+.issue-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.issue-chips a { display: inline-flex; align-items: baseline; gap: 0.6rem; padding: 0.5rem 0.95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; transition: border-color 0.2s, transform 0.2s var(--ease); }
+.issue-chips a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.issue-chips b { font: 600 0.9375rem/1.25 var(--display); letter-spacing: -0.01em; }
+.issue-chips .mono { color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+.motions { display: grid; gap: 1.25rem; }
+.motion-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.motion-list a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem 1.5rem; align-items: baseline; padding-block: 1rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.motion-list .mono { color: var(--muted); }
+.motion-list b { font: 600 1.125rem/1.25 var(--display); letter-spacing: -0.01em; }
+.motion-list a:hover b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+@media (min-width: 52rem) { .motion-list a { grid-template-columns: 15rem minmax(0, 1fr) auto; } }

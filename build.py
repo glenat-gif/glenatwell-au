@@ -181,7 +181,7 @@ def nav(root):
     line = f'<small>{e(SITE["mark_line"])}</small>' if SITE.get("mark_line") else ""
     return f"""<nav class="nav">
 <a class="wordmark{' has-mark' if mark else ''}" href="{root}index.html">{mark}<span>{e(SITE["site_title"])}{line}</span></a>
-<ul><li><a href="{root}index.html#reports">Reports</a></li>{issues}{media}<li><a href="{root}index.html#about">About</a></li></ul>
+<ul><li><a href="{root}reports.html">Reports</a></li>{issues}{media}<li><a href="{root}index.html#about">About</a></li></ul>
 </nav>"""
 
 
@@ -578,10 +578,7 @@ def index_page(items, preview, fragment=False, issues=()):
     first = dt.date.fromisoformat(items[-1]["date"])
     minutes = round(sum(seconds_of(r) for r in items) / 60)
     years = sorted({r["date"][:4] for r in items}, reverse=True)
-    groups = "\n".join(
-        f'<section class="year"><h3>{year}</h3>\n<div class="grid">\n'
-        + "\n".join(card(r, preview) for r in items if r["date"].startswith(year))
-        + "\n</div></section>" for year in years)
+    recent = "\n".join(card(r, preview) for r in reports[1:4])
     slides = [ph for ph in SITE.get("hero_photos", []) if (ROOT / "static" / "photos" / ph["file"]).exists()]
     has_portrait = bool(slides) or PHOTO.exists()
     face = ""
@@ -619,16 +616,26 @@ def index_page(items, preview, fragment=False, issues=()):
     # News coverage and Facebook sit side by side on a wide screen when both are present.
     duo = f'<div class="duo">\n{media}\n{social}\n</div>' if media and social else media + social
     about = SITE["about"] if isinstance(SITE["about"], list) else [SITE["about"]]
-    if len(featured) == 2:
-        feature = '<div class="features">\n' + "\n".join(feature_block(r, preview, paras=1) for r in featured) + "\n</div>"
-    else:
-        feature = feature_block(featured[0], preview) if featured else ""
+    # Notices of motion and other set pieces: a slim row each, below the monthly reports.
+    pieces = [r for r in items if r["kind"] != "report"]
+    feature = ""
+    if pieces:
+        rows = "".join(
+            f'<li><a href="reports/{r["slug"]}.html"><span class="mono">{e(r["label"] or r["kind"].title())} · {short_date(r["date"])}</span>'
+            f'<b>{e(r["headline"])}</b>'
+            + (f'<span class="outcome">{e(r["outcome"])}</span>' if r["outcome"] else "") + "</a></li>" for r in pieces)
+        feature = (f'<section class="motions" id="motions"><div class="section-head"><h2>Motions</h2></div>'
+                   f'<ul class="motion-list">{rows}</ul></section>')
     issue_row = ""
     if issues:
+        def last(i):
+            return max([r["date"] for r in i["pinned"]] + [r["date"] for r, _ in i["entries"]], default="")
+        ranked = sorted(issues, key=lambda i: (last(i), i["count"]), reverse=True)   # the most recently raised first
         links = "".join(f'<li><a href="issues/{i["slug"]}.html"><b>{e(i["title"])}</b>'
-                        f'<span class="mono">{times(i["count"], "time")}</span></a></li>' for i in issues)
-        issue_row = (f'<section class="issues" id="issues"><div class="section-head"><h2>Issues</h2></div>'
-                     f'<ul class="issue-grid">{links}</ul></section>')
+                        f'<span class="mono">{times(i["count"], "time")} · last {short_date(last(i))}</span></a></li>' for i in ranked)
+        issue_row = (f'<section class="issues" id="issues"><div class="section-head"><h2>Issues</h2>'
+                     f'<p class="section-note">Most recently raised first.</p></div>'
+                     f'<ul class="issue-chips">{links}</ul></section>')
     figures = "".join(
         f'<figure><img src="photos/{e(ph["file"])}" alt="{e(ph["alt"])}" loading="lazy"'
         + (f' style="object-position:{e(ph["focus"])}"' if ph.get("focus") else "") + ">"
@@ -652,23 +659,23 @@ def index_page(items, preview, fragment=False, issues=()):
 {term_timeline(reports)}
 </div></div>
 <main class="wrap">
-{feature}
-{issue_row}
-<section class="reports" id="reports">
+<section class="reports recent" id="reports">
 <div class="section-head">
-<h2>Reports and motions</h2>
-<div class="search"><input id="q" type="search" placeholder="Search what was said, for example Stud Road" aria-label="Search the reports" autocomplete="off"><output id="q-count" class="mono" for="q"></output></div>
+<h2>Recent reports</h2>
+<a class="button" href="reports.html">All {len(items)} reports and motions</a>
 </div>
-{groups}
-<p class="empty" id="q-empty" hidden>No report mentions that yet.</p>
+<div class="grid">
+{recent}
+</div>
 </section>
+{issue_row}
+{feature}
 {duo}
 <section class="about" id="about">
 <div><h2>About</h2></div>
 <div class="about-text">{about_html}</div>
 </section>
 </main>
-{SEARCH_JS}
 {SLIDES_JS if len(slides) > 1 else ""}
 {FACEBOOK_JS if social else ""}"""
     title = SITE.get("page_title") or f'{SITE["site_title"]} {SITE["tagline"]}'
@@ -676,6 +683,35 @@ def index_page(items, preview, fragment=False, issues=()):
             f'of his monthly reports to Council.')
     ld = {"@context": "https://schema.org", "@graph": [person_ld(), {"@type": "WebSite", "name": title, "url": SITE.get("base_url", "").rstrip("/") + "/"}]}
     return page(title, desc, body, "", preview, fragment=fragment, ld=ld)
+
+
+def reports_page(items, preview):
+    """Every report and motion, newest first, grouped by year, with the search."""
+    years = sorted({r["date"][:4] for r in items}, reverse=True)
+    groups = "\n".join(
+        f'<section class="year"><h3>{year}</h3>\n<div class="grid">\n'
+        + "\n".join(card(r, preview) for r in items if r["date"].startswith(year))
+        + "\n</div></section>" for year in years)
+    first = dt.date.fromisoformat(items[-1]["date"])
+    body = f"""<div class="band"><div class="wrap">
+{nav("")}
+<div class="report-head">
+<p class="eyebrow">{e(SITE["suburbs"])} · {e(SITE["council"])}</p>
+<h1>Reports and motions</h1>
+<p class="mono">{len(items)} pieces since {first:%B %Y}, each with video, a summary and the full transcript</p>
+</div>
+</div></div>
+<main class="wrap">
+<section class="reports" id="reports">
+<div class="search wide"><input id="q" type="search" placeholder="Search what was said, for example Stud Road" aria-label="Search the reports" autocomplete="off"><output id="q-count" class="mono" for="q"></output></div>
+{groups}
+<p class="empty" id="q-empty" hidden>No report mentions that yet.</p>
+</section>
+</main>
+{SEARCH_JS}"""
+    title = f'Reports and motions | {SITE["councillor"]}, {SITE["suburbs"]}'
+    desc = f"Every report and motion from {SITE['councillor']} at {SITE['council']}: video, summaries and transcripts."
+    return page(title, desc, body, "", preview, path="reports.html")
 
 
 def report_page(report, newer, older, preview, issues=()):
@@ -731,7 +767,7 @@ def report_page(report, newer, older, preview, issues=()):
     body = f"""<div class="band"><div class="wrap">
 {nav("../")}
 <div class="report-head">
-<a class="back" href="../index.html#reports">All reports</a>
+<a class="back" href="../reports.html">All reports</a>
 <p class="eyebrow">{e(report['label'] or 'Council meeting')} · {long_date(report['date'])}</p>
 <h1>{e(report['headline'])}</h1>
 <p class="mono">{duration(report)} · {e(report['item'] or 'Item 5, Reports by Councillors')} · {e(report['outcome'] or role)}</p>
@@ -784,7 +820,7 @@ def sitemap(reports, issues, has_ward):
     """Every public page, with the date it last changed, for search engines."""
     base = SITE["base_url"].rstrip("/")
     latest = max((r["date"] for r in reports), default=dt.date.today().isoformat())
-    urls = [(f"{base}/", latest)]
+    urls = [(f"{base}/", latest), (f"{base}/reports.html", latest)]
     if has_ward:
         urls.append((f"{base}/ward.html", latest))
     for issue in issues:
@@ -913,6 +949,7 @@ def main(argv=None):
         return
     issues = load_issues(reports)
     (out / "index.html").write_text(index_page(reports, args.drafts, issues=issues), encoding="utf-8")
+    (out / "reports.html").write_text(reports_page(reports, args.drafts), encoding="utf-8")
     if args.drafts:
         (out / "preview.html").write_text(index_page(reports, True, fragment=True, issues=issues), encoding="utf-8")
     if (ROOT / "places.json").exists() and (ROOT / "static" / "ward.json").exists():
