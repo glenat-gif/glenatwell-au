@@ -119,6 +119,10 @@ def page(title, description, body, root, preview, path="", fragment=False, ld=No
     ld_html = ""
     if ld and not preview:
         ld_html = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    gc = SITE.get("goatcounter")
+    counter = (f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+               if gc and not preview else "")
+    count_note = "<p>This site counts visits with GoatCounter. It sets no cookies and collects no personal information.</p>" if gc else ""
     head = f"""<title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(title)}">
@@ -128,6 +132,7 @@ def page(title, description, body, root, preview, path="", fragment=False, ld=No
 {canonical}
 {icons}
 {ld_html}
+{counter}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <style>
@@ -144,6 +149,7 @@ def page(title, description, body, root, preview, path="", fragment=False, ld=No
 <a class="wordmark" href="{root}index.html">{e(SITE["site_title"])}</a>
 <p>This is {e(SITE["councillor"])}'s own website. It is not a {e(SITE["council"])} website, and the views expressed are his own.</p>
 <p>Video and captions come from {e(SITE["council"])}'s public meeting webcast. Transcripts are edited from the auto-generated captions and may contain errors. The video is the record.</p>
+{count_note}
 {contact}
 </div></footer>"""
     if fragment:                      # for a preview host that supplies its own <html> wrapper
